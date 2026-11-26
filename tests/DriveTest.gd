@@ -77,8 +77,10 @@ func _run() -> void:
 	await _shot("/tmp/opencode/game_split.png")
 
 	game.on_double()
-	await _until(func(): return not game.input_locked or game.phase == "PLAYER_TURN")
+	await _until(func(): return not game.input_locked)
 	_check(int(game.player_hands[0]["bet"]) == 50, "double raises bet to 50")
+	_check(game.player_hands[0]["outcome"] == "bust", "doubled hand busts")
+	_check(game.active_hand == 1, "busted hand auto-advances to the next hand")
 	await _shot("/tmp/opencode/game_double.png")
 
 	var guard := 0
@@ -111,6 +113,18 @@ func _run() -> void:
 	_check(loaded.dealer_nodes.size() == 2, "loaded dealer cards rebuilt (%d)" % loaded.dealer_nodes.size())
 	_check(loaded.phase == "PLAYER_TURN", "loaded phase is player turn (got %s)" % loaded.phase)
 	await _shot("/tmp/opencode/game_loaded.png")
+
+	# A bust on a single hand must end the turn without pressing Stand.
+	game.new_game()
+	await _forced_round(game, [
+		[0, 2], [1, 3], [2, 5], [3, 7],
+		[2, 5], [3, 6], [0, 10], [1, 9], [0, 13]
+	])
+	game.on_hit()
+	await _until(func(): return game.phase == "ROUND_OVER")
+	_check(game.player_hands[0]["outcome"] == "bust", "single hand busts")
+	_check(game.player_hands[0]["done"], "busted hand is marked done")
+	_check(game.phase == "ROUND_OVER", "round ends without pressing Stand (phase=%s)" % game.phase)
 
 	print("FAILURES ", failures)
 	quit()

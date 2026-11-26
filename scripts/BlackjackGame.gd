@@ -230,6 +230,7 @@ func on_hit() -> void:
 	var hand = player_hands[active_hand]
 	if DeckUtil.best_value(hand["cards"]) > 21:
 		_settle_hand(hand, "bust")
+		hand["done"] = true
 		message = "BUST!"
 		await _wait(0.35)
 		await _advance_turn()
