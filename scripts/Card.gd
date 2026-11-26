@@ -4,10 +4,6 @@ class_name Card
 # Card artwork: "Public Domain Playing Cards" by Austin Gabriel (CC0 1.0).
 # Downscaled PNGs live in res://assets/cards/. See LICENSE-CC0.txt there.
 
-const SUIT_NAMES := ["spades", "hearts", "diamonds", "clubs"]
-const RANK_NAMES := {11: "J", 12: "Q", 13: "K", 14: "A"}
-const BACK_PATH := "res://assets/cards/back_blue.png"
-
 static var back_texture: Texture2D = null
 static var face_cache: Dictionary = {}
 
@@ -60,17 +56,12 @@ func _make_rect() -> TextureRect:
 	return rect
 
 
-func _texture_path(s: int, r: int) -> String:
-	var rank_name: String = RANK_NAMES.get(r, str(r))
-	return "res://assets/cards/%s_%s.png" % [SUIT_NAMES[s], rank_name]
-
-
 func _apply_textures() -> void:
 	var key := "%d_%d" % [suit, rank]
 	if not face_cache.has(key):
-		face_cache[key] = load(_texture_path(suit, rank)) as Texture2D
+		face_cache[key] = CardArt.face(suit, rank)
 	if back_texture == null:
-		back_texture = load(BACK_PATH) as Texture2D
+		back_texture = CardArt.back()
 	face_rect.texture = face_cache[key]
 	back_rect.texture = back_texture
 	_apply_visibility()
