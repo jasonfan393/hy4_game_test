@@ -9,7 +9,7 @@ A tiny, self-contained blackjack game: you versus the house, one deck, no insura
 1. Go to **[Releases](https://github.com/jasonfan393/hy4_game_test/releases/latest)** and download the archive for your platform:
    - `blackjack-linux.zip` — Linux (x86_64)
    - `blackjack-windows.zip` — Windows (x86_64)
-   - `blackjack-macos.zip` — macOS (Apple Silicon) *if available*
+   - `blackjack-macos.zip` — macOS universal (Intel + Apple Silicon)
 2. Unzip it into any folder.
 3. Run the game:
    - **Linux:** open a terminal in that folder and run `./blackjack.x86_64` (or make it executable first: `chmod +x blackjack.x86_64`), or double-click it in your file manager.
