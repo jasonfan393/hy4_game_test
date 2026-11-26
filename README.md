@@ -16,7 +16,7 @@ A tiny, self-contained blackjack game: you versus the house, one deck, no insura
    - **Windows:** double-click `blackjack.exe`.
    - **macOS:** open `Blackjack.app`. If macOS says the app is from an unidentified developer, right-click it and choose **Open** (the release is unsigned).
 
-Nothing is installed system-wide, and no Godot installation is required. Your progress is saved to your user data folder (`~/.local/share/godot/app_userdata/hy4_game_test/` on Linux, `%APPDATA%\Godot\app_userdata\hy4_game_test` on Windows, `~/Library/Application Support/Godot/app_userdata/hy4_game_test/` on macOS).
+Nothing is installed system-wide, and no Godot installation is required. Your progress is saved to the `Blackjack` folder under Godot's user data directory (`~/.local/share/godot/app_userdata/Blackjack/` on Linux, `%APPDATA%\Godot\app_userdata\Blackjack` on Windows, `~/Library/Application Support/Godot/app_userdata/Blackjack/` on macOS).
 
 ## How to play
 
